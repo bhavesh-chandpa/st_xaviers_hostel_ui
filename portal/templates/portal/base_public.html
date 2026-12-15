@@ -2,49 +2,55 @@
 {% load static %}
 
 {% block body %}
-<header class="border-b border-slate-200 bg-sxnavy text-white">
-    <div class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4">
-        <a href="{% url 'home' %}" class="flex items-center gap-3">
-            <span class="flex h-11 w-11 items-center justify-center rounded-full border border-white/60 font-serif text-lg font-bold">SX</span>
-            <span>
-                <strong class="block text-lg leading-tight">St. Xavier's</strong>
-                <small class="text-xs tracking-wider text-blue-100">MEN'S HOSTEL · AHMEDABAD</small>
+<header class="site-header">
+    <div class="site-header-inner">
+        <a href="{% url 'home' %}" class="site-brand" aria-label="St. Xavier's Men's Hostel home">
+            <span class="site-brand-mark">SX</span>
+            <span class="site-brand-copy">
+                <strong>St. Xavier's College</strong>
+                <small>MEN'S HOSTEL · AHMEDABAD</small>
             </span>
         </a>
 
-        <button type="button" class="rounded-md border border-white/40 px-3 py-2 text-sm md:hidden"
-                data-menu-toggle aria-expanded="false">
-            Menu
+        <button
+            type="button"
+            class="menu-toggle"
+            data-menu-toggle
+            aria-label="Toggle navigation"
+            aria-expanded="false"
+        >
+            <span></span>
+            <span></span>
+            <span></span>
         </button>
 
-        <nav class="hidden items-center gap-7 text-sm md:flex" data-main-menu>
-            <a class="hover:text-rose-200" href="{% url 'home' %}#about">About</a>
-            <a class="hover:text-rose-200" href="{% url 'home' %}#rules">Hostel rules</a>
-            <a class="hover:text-rose-200" href="{% url 'home' %}#fees">Fees</a>
-            <a class="rounded-md bg-sxmaroon px-4 py-2 font-semibold hover:bg-rose-800"
-               href="{% url 'login' %}">Student login</a>
+        <nav class="site-navigation" data-main-menu aria-label="Main navigation">
+            <a href="{% url 'home' %}#about">About</a>
+            <a href="{% url 'home' %}#fees">Fee structure</a>
+            <a href="{% url 'home' %}#rules">Hostel rules</a>
+            <a class="site-login-link" href="{% url 'login' %}">Student login</a>
         </nav>
     </div>
 
-    <nav class="mobile-menu hidden border-t border-white/20 px-5 py-3 md:hidden" data-mobile-menu>
-        <a class="block py-2" href="{% url 'home' %}#about">About</a>
-        <a class="block py-2" href="{% url 'home' %}#rules">Hostel rules</a>
-        <a class="block py-2" href="{% url 'home' %}#fees">Fees</a>
-        <a class="block py-2" href="{% url 'login' %}">Student login</a>
+    <nav class="mobile-navigation" data-mobile-menu aria-label="Mobile navigation">
+        <a href="{% url 'home' %}#about">About the hostel</a>
+        <a href="{% url 'home' %}#fees">Fee structure</a>
+        <a href="{% url 'home' %}#rules">Hostel rules</a>
+        <a href="{% url 'login' %}">Student login</a>
     </nav>
 </header>
 
 <main>{% block public_content %}{% endblock %}</main>
 
-<footer class="bg-slate-900 text-slate-300">
-    <div class="mx-auto grid max-w-7xl gap-8 px-5 py-10 md:grid-cols-2">
+<footer class="site-footer" id="contact">
+    <div class="site-footer-inner">
         <div>
-            <h2 class="text-lg font-semibold text-white">St. Xavier's College Men's Hostel</h2>
-            <p class="mt-2 text-sm">Navrangpura, Ahmedabad – 380 009, Gujarat</p>
+            <h2>St. Xavier's College Men's Hostel</h2>
+            <p>Navrangpura, Ahmedabad – 380 009, Gujarat</p>
         </div>
-        <div class="md:text-right">
-            <p class="text-sm">For assistance, contact the Hostel Office.</p>
-            <p class="mt-2 text-xs text-slate-400">Hostel Management System · SDP Project</p>
+        <div class="site-footer-contact">
+            <p>For assistance, please contact the Hostel Office.</p>
+            <p>Hostel Management System · SDP Project</p>
         </div>
     </div>
 </footer>
