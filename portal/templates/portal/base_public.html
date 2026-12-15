@@ -1,48 +1,51 @@
 {% extends "portal/base.html" %}
 {% load static %}
-{% block body_class %}public-body{% endblock %}
+
 {% block body %}
-<header class="public-header">
-    <a class="brand-lockup" href="{% url 'home' %}" aria-label="St. Xavier's Men's Hostel home">
-        <span class="brand-crest"><span>SX</span></span>
-        <span class="brand-copy">
-            <strong>St. Xavier's</strong>
-            <small>MEN'S HOSTEL · AHMEDABAD</small>
-        </span>
-    </a>
-    <nav class="public-nav" aria-label="Main navigation">
-        <a href="{% url 'home' %}#about">About</a>
-        <a href="{% url 'home' %}#facilities">Facilities</a>
-        <a href="{% url 'home' %}#contact">Contact</a>
-        <a class="nav-login" href="{% url 'login' %}">Portal login <span>↗</span></a>
-    </nav>
-    <button class="mobile-menu-toggle" type="button" aria-label="Open navigation" data-public-menu>☰</button>
-</header>
-<main>{% block public_content %}{% endblock %}</main>
-<footer class="public-footer" id="contact">
-    <div class="footer-main">
-        <div>
-            <a class="brand-lockup footer-brand" href="{% url 'home' %}">
-                <span class="brand-crest"><span>SX</span></span>
-                <span class="brand-copy"><strong>St. Xavier's</strong><small>MEN'S HOSTEL · AHMEDABAD</small></span>
-            </a>
-            <p>A welcoming residential community built around learning, responsibility and belonging.</p>
-        </div>
-        <div>
-            <h3>Explore</h3>
-            <a href="{% url 'home' %}#about">About the hostel</a>
-            <a href="{% url 'home' %}#facilities">Facilities</a>
-            <a href="{% url 'login' %}">Resident portal</a>
-        </div>
-        <div>
-            <h3>Contact</h3>
-            <p>Navrangpura, Ahmedabad, Gujarat</p>
-            <p>Contact the Hostel Office for assistance.</p>
-        </div>
+<header class="border-b border-slate-200 bg-sxnavy text-white">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4">
+        <a href="{% url 'home' %}" class="flex items-center gap-3">
+            <span class="flex h-11 w-11 items-center justify-center rounded-full border border-white/60 font-serif text-lg font-bold">SX</span>
+            <span>
+                <strong class="block text-lg leading-tight">St. Xavier's</strong>
+                <small class="text-xs tracking-wider text-blue-100">MEN'S HOSTEL · AHMEDABAD</small>
+            </span>
+        </a>
+
+        <button type="button" class="rounded-md border border-white/40 px-3 py-2 text-sm md:hidden"
+                data-menu-toggle aria-expanded="false">
+            Menu
+        </button>
+
+        <nav class="hidden items-center gap-7 text-sm md:flex" data-main-menu>
+            <a class="hover:text-rose-200" href="{% url 'home' %}#about">About</a>
+            <a class="hover:text-rose-200" href="{% url 'home' %}#rules">Hostel rules</a>
+            <a class="hover:text-rose-200" href="{% url 'home' %}#fees">Fees</a>
+            <a class="rounded-md bg-sxmaroon px-4 py-2 font-semibold hover:bg-rose-800"
+               href="{% url 'login' %}">Student login</a>
+        </nav>
     </div>
-    <div class="footer-bottom">
-        <span>© 2026 St. Xavier's Men's Hostel. All rights reserved.</span>
-        <span>Designed for a connected hostel community.</span>
+
+    <nav class="mobile-menu hidden border-t border-white/20 px-5 py-3 md:hidden" data-mobile-menu>
+        <a class="block py-2" href="{% url 'home' %}#about">About</a>
+        <a class="block py-2" href="{% url 'home' %}#rules">Hostel rules</a>
+        <a class="block py-2" href="{% url 'home' %}#fees">Fees</a>
+        <a class="block py-2" href="{% url 'login' %}">Student login</a>
+    </nav>
+</header>
+
+<main>{% block public_content %}{% endblock %}</main>
+
+<footer class="bg-slate-900 text-slate-300">
+    <div class="mx-auto grid max-w-7xl gap-8 px-5 py-10 md:grid-cols-2">
+        <div>
+            <h2 class="text-lg font-semibold text-white">St. Xavier's College Men's Hostel</h2>
+            <p class="mt-2 text-sm">Navrangpura, Ahmedabad – 380 009, Gujarat</p>
+        </div>
+        <div class="md:text-right">
+            <p class="text-sm">For assistance, contact the Hostel Office.</p>
+            <p class="mt-2 text-xs text-slate-400">Hostel Management System · SDP Project</p>
+        </div>
     </div>
 </footer>
 {% endblock %}
