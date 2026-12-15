@@ -4,24 +4,25 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#203a70">
+    <meta name="theme-color" content="#4b6088">
 
     <title>{% block title %}St. Xavier's Men's Hostel{% endblock %}</title>
 
+    <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     colors: {
                         sxnavy: "#203a70",
-                        sxmaroon: "#ad3854",
-                        sxblue: "#2d86ea"
+                        sxmaroon: "#b23b57",
+                        sxblue: "#2d86ea",
+                        sxheader: "#4b6088"
                     }
                 }
             }
         };
     </script>
-    <script src="https://cdn.tailwindcss.com"></script>
 
     <link rel="stylesheet" href="{% static 'portal/css/base.css' %}">
     {% block page_css %}{% endblock %}
