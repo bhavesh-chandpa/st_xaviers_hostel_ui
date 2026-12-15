@@ -1,0 +1,14 @@
+/* Simple dashboard-only styles. */
+.dashboard-sidebar {
+    background-image: linear-gradient(160deg, #203a70, #172d57);
+}
+
+.info-card {
+    border-top: 3px solid #ad3854;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.info-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgba(32, 58, 112, 0.08);
+}
