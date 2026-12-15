@@ -1,13 +1,24 @@
 document.addEventListener("DOMContentLoaded", () => {
     const forms = document.querySelectorAll("form[data-validate]");
 
+    function findErrorElement(field) {
+        const wrapper = field.closest(".form-field");
+
+        if (wrapper) {
+            return wrapper.querySelector(".field-error");
+        }
+
+        return field.parentElement.querySelector(".field-error")
+            || field.parentElement.parentElement?.querySelector(".field-error");
+    }
+
     forms.forEach((form) => {
         form.addEventListener("submit", (event) => {
             let formIsValid = true;
 
             form.querySelectorAll("input[required], textarea[required], select[required]")
                 .forEach((field) => {
-                    const errorElement = field.parentElement.querySelector(".field-error");
+                    const errorElement = findErrorElement(field);
                     let errorMessage = "";
 
                     if (!field.value.trim()) {
@@ -33,7 +44,7 @@ document.addEventListener("DOMContentLoaded", () => {
             const confirmPassword = form.querySelector('input[name="password2"]');
 
             if (password && confirmPassword && password.value !== confirmPassword.value) {
-                const errorElement = confirmPassword.parentElement.querySelector(".field-error");
+                const errorElement = findErrorElement(confirmPassword);
 
                 confirmPassword.classList.add("is-invalid");
                 if (errorElement) {
@@ -53,7 +64,7 @@ document.addEventListener("DOMContentLoaded", () => {
             field.addEventListener("input", () => {
                 field.classList.remove("is-invalid");
 
-                const errorElement = field.parentElement.querySelector(".field-error");
+                const errorElement = findErrorElement(field);
                 if (errorElement) {
                     errorElement.textContent = "";
                 }
