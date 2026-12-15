@@ -1,8 +1,16 @@
-/* Shared styles used by all pages. */
+/* Shared styles used by every page. */
 :root {
     --sx-navy: #203a70;
-    --sx-maroon: #ad3854;
+    --sx-header: #4b6088;
+    --sx-maroon: #b23b57;
     --sx-blue: #2d86ea;
+    --sx-text: #303b4c;
+    --sx-muted: #667085;
+    --sx-border: #dce1e8;
+}
+
+* {
+    box-sizing: border-box;
 }
 
 html {
@@ -10,7 +18,9 @@ html {
 }
 
 body {
+    margin: 0;
     font-family: Arial, Helvetica, sans-serif;
+    color: var(--sx-text);
 }
 
 a,
@@ -20,12 +30,168 @@ button {
 
 button,
 a {
-    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    transition: background-color 0.2s ease, color 0.2s ease,
+        border-color 0.2s ease, transform 0.2s ease;
 }
 
 ::selection {
     color: #ffffff;
     background: var(--sx-maroon);
+}
+
+/* Public website header */
+.site-header {
+    position: relative;
+    z-index: 20;
+    background: var(--sx-header);
+    color: #ffffff;
+    box-shadow: 0 2px 10px rgba(18, 35, 67, 0.12);
+}
+
+.site-header-inner {
+    width: min(100% - 48px, 1380px);
+    min-height: 88px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+}
+
+.site-brand {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.site-brand-mark {
+    width: 54px;
+    height: 54px;
+    display: grid;
+    place-items: center;
+    border: 2px solid rgba(255, 255, 255, 0.82);
+    border-radius: 8px 8px 18px 18px;
+    background: var(--sx-navy);
+    color: #ffffff;
+    font-family: Georgia, serif;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.site-brand-copy strong,
+.site-brand-copy small {
+    display: block;
+}
+
+.site-brand-copy strong {
+    font-size: 21px;
+    line-height: 1.2;
+}
+
+.site-brand-copy small {
+    margin-top: 5px;
+    color: #e5eaf3;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+}
+
+.site-navigation {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.site-navigation a {
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.site-navigation a:hover {
+    color: #ffdce4;
+}
+
+.site-navigation .site-login-link {
+    padding: 12px 20px;
+    border-radius: 3px;
+    background: var(--sx-maroon);
+    color: #ffffff;
+}
+
+.site-navigation .site-login-link:hover {
+    background: #922d46;
+}
+
+.menu-toggle {
+    display: none;
+    width: 44px;
+    height: 40px;
+    padding: 9px;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    border-radius: 4px;
+    background: var(--sx-maroon);
+}
+
+.menu-toggle span {
+    display: block;
+    height: 2px;
+    margin: 4px 0;
+    background: #ffffff;
+}
+
+.mobile-navigation {
+    display: none;
+    padding: 8px 24px 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.18);
+    background: var(--sx-header);
+}
+
+.mobile-navigation a {
+    display: block;
+    padding: 11px 0;
+    color: #ffffff;
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.mobile-navigation.is-open {
+    display: block;
+}
+
+.site-footer {
+    background: #253c70;
+    color: #e8edf6;
+}
+
+.site-footer-inner {
+    width: min(100% - 48px, 1380px);
+    margin: 0 auto;
+    padding: 38px 0;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 28px;
+}
+
+.site-footer h2 {
+    margin: 0 0 10px;
+    color: #ffffff;
+    font-size: 18px;
+}
+
+.site-footer p {
+    margin: 6px 0;
+    color: #d7deea;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.site-footer-contact {
+    text-align: right;
 }
 
 [data-reveal] {
@@ -37,6 +203,45 @@ a {
 [data-reveal].is-visible {
     opacity: 1;
     transform: translateY(0);
+}
+
+@media (max-width: 760px) {
+    .site-header-inner {
+        width: min(100% - 32px, 1380px);
+        min-height: 76px;
+    }
+
+    .site-brand-mark {
+        width: 46px;
+        height: 46px;
+        font-size: 17px;
+    }
+
+    .site-brand-copy strong {
+        font-size: 17px;
+    }
+
+    .site-brand-copy small {
+        font-size: 9px;
+    }
+
+    .site-navigation {
+        display: none;
+    }
+
+    .menu-toggle {
+        display: block;
+        flex: 0 0 auto;
+    }
+
+    .site-footer-inner {
+        width: min(100% - 36px, 1380px);
+        flex-direction: column;
+    }
+
+    .site-footer-contact {
+        text-align: left;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
