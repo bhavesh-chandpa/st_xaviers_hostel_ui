@@ -1,91 +1,131 @@
 {% extends "portal/base_public.html" %}
+
 {% block title %}St. Xavier's Men's Hostel | Ahmedabad{% endblock %}
+{% block page_css %}
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'portal/css/home.css' %}">
+{% endblock %}
+
 {% block public_content %}
-<section class="hero-section">
-    <div class="hero-background-pattern"></div>
-    <div class="hero-inner">
-        <div class="hero-copy reveal">
-            <span class="eyebrow eyebrow-light"><span class="eyebrow-line"></span> A place to belong</span>
-            <h1>More than a room.<br><em>A community.</em></h1>
-            <p>Welcome to the St. Xavier's Men's Hostel portal — a connected space for residents, staff and hostel administration.</p>
-            <div class="hero-actions">
-                <a class="button button-maroon button-large" href="{% url 'login' %}">Enter resident portal <span>→</span></a>
-                <a class="button button-outline-light button-large" href="#about">Discover the hostel</a>
+<section class="home-hero text-white">
+    <div class="mx-auto grid max-w-7xl items-center gap-10 px-5 py-20 md:grid-cols-2 md:py-28">
+        <div data-reveal>
+            <p class="mb-4 text-sm font-semibold uppercase tracking-[0.18em] text-rose-200">
+                St. Xavier's College · Ahmedabad
+            </p>
+            <h1 class="max-w-2xl font-serif text-5xl font-semibold leading-tight md:text-7xl">
+                A place to learn, grow and belong.
+            </h1>
+            <p class="mt-6 max-w-xl text-lg leading-8 text-blue-100">
+                Welcome to the St. Xavier's College Men's Hostel. Find essential
+                information, stay updated and access hostel services in one place.
+            </p>
+            <div class="mt-8 flex flex-wrap gap-3">
+                <a href="{% url 'login' %}"
+                   class="rounded-md bg-sxmaroon px-6 py-3 font-semibold text-white shadow hover:bg-rose-800">
+                    Student Login
+                </a>
+                <a href="#about"
+                   class="rounded-md border border-white/60 px-6 py-3 font-semibold text-white hover:bg-white/10">
+                    About the Hostel
+                </a>
             </div>
-            <div class="hero-note"><span class="online-indicator"></span> Resident services, notices and requests in one place</div>
         </div>
-        <div class="hero-visual reveal reveal-delay">
-            <div class="hero-orbit orbit-one"></div>
-            <div class="hero-orbit orbit-two"></div>
-            <div class="hero-building">
-                <div class="building-roof"></div>
-                <div class="building-top">
-                    <span></span><span></span><span></span><span></span>
+
+        <div class="hero-card rounded-2xl border border-white/20 bg-white/10 p-8 shadow-2xl backdrop-blur" data-reveal>
+            <p class="text-sm font-semibold uppercase tracking-widest text-rose-200">Hostel information</p>
+            <h2 class="mt-3 font-serif text-3xl">St. Xavier's Men's Hostel</h2>
+            <p class="mt-3 leading-7 text-blue-100">
+                A residential environment that encourages discipline, responsibility,
+                academic focus and community living.
+            </p>
+            <div class="mt-7 grid grid-cols-2 gap-4 border-t border-white/20 pt-6">
+                <div>
+                    <p class="text-3xl font-bold">₹{{ hostel_fee|floatformat:0 }}</p>
+                    <p class="mt-1 text-sm text-blue-100">Hostel fee / semester</p>
                 </div>
-                <div class="building-columns">
-                    <i></i><i></i><i></i><i></i>
+                <div>
+                    <p class="text-3xl font-bold">₹{{ mess_fee|floatformat:0 }}</p>
+                    <p class="mt-1 text-sm text-blue-100">Mess fee / month</p>
                 </div>
-                <div class="building-base"></div>
-            </div>
-            <div class="hero-floating-card">
-                <span class="floating-icon">✦</span>
-                <span><strong>One connected campus</strong><small>Stay informed. Stay organised.</small></span>
             </div>
         </div>
     </div>
-    <div class="hero-bottom-line"><span>01 / 04</span><span>ST. XAVIER'S MEN'S HOSTEL</span><span>AHMEDABAD · GUJARAT</span></div>
 </section>
 
-<section class="welcome-strip">
-    <div class="welcome-strip-label">HOSTEL PORTAL</div>
-    <p>Everything residents need, with the support hostel staff rely on.</p>
-    <a href="{% url 'login' %}">Sign in <span>↗</span></a>
-</section>
-
-<section class="section-block about-section" id="about">
-    <div class="section-heading reveal">
-        <span class="eyebrow"><span class="eyebrow-line"></span> About the residence</span>
-        <h2>A better hostel experience,<br><em>built around people.</em></h2>
+<section id="about" class="mx-auto max-w-7xl px-5 py-16 md:py-20">
+    <div class="max-w-3xl" data-reveal>
+        <p class="text-sm font-bold uppercase tracking-widest text-sxmaroon">About the hostel</p>
+        <h2 class="mt-3 font-serif text-3xl font-semibold text-sxnavy md:text-4xl">
+            A supportive place for student life
+        </h2>
+        <p class="mt-5 leading-8 text-slate-600">
+            The hostel aims to provide a safe and disciplined residential environment
+            where students can focus on education, develop independence and build
+            positive relationships with fellow residents.
+        </p>
     </div>
-    <div class="about-grid">
-        <p class="about-lead reveal">A good hostel is more than accommodation. It is a shared environment where students learn independence, build friendships and feel supported.</p>
-        <div class="about-copy reveal reveal-delay">
-            <p>This portal brings everyday hostel services into one organised place. Residents can view room and fee information, apply for leave, submit complaints and stay informed about announcements.</p>
-            <p>Hostel staff can coordinate room allocation, review requests and maintain important resident information through role-based workspaces.</p>
+</section>
+
+<section id="fees" class="bg-white py-16">
+    <div class="mx-auto max-w-7xl px-5">
+        <div class="text-center" data-reveal>
+            <p class="text-sm font-bold uppercase tracking-widest text-sxmaroon">Hostel fee details</p>
+            <h2 class="mt-3 font-serif text-3xl font-semibold text-sxnavy md:text-4xl">Fee structure</h2>
+            <p class="mt-3 text-slate-600">The current fee amounts provided by the hostel.</p>
         </div>
+
+        <div class="mx-auto mt-10 grid max-w-3xl gap-5 md:grid-cols-2">
+            <article class="fee-card rounded-xl border border-slate-200 p-7 shadow-sm" data-reveal>
+                <p class="font-semibold text-slate-600">Hostel accommodation</p>
+                <p class="mt-3 text-4xl font-bold text-sxnavy">₹{{ hostel_fee|floatformat:0 }}</p>
+                <p class="mt-2 text-sm text-slate-500">Per semester</p>
+            </article>
+            <article class="fee-card rounded-xl border border-slate-200 p-7 shadow-sm" data-reveal>
+                <p class="font-semibold text-slate-600">Hostel mess</p>
+                <p class="mt-3 text-4xl font-bold text-sxnavy">₹{{ mess_fee|floatformat:0 }}</p>
+                <p class="mt-2 text-sm text-slate-500">Per month</p>
+            </article>
+        </div>
+        <p class="mx-auto mt-5 max-w-3xl text-center text-xs text-slate-500">
+            Please confirm payment dates and any revised amounts with the Hostel Office.
+        </p>
     </div>
 </section>
 
-<section class="facility-section" id="facilities">
-    <div class="section-heading section-heading-centered reveal">
-        <span class="eyebrow"><span class="eyebrow-line"></span> Resident services</span>
-        <h2>Everything in <em>one place.</em></h2>
-        <p>Simple digital services for students and hostel administration.</p>
+<section id="rules" class="mx-auto max-w-7xl px-5 py-16 md:py-20">
+    <div class="max-w-3xl" data-reveal>
+        <p class="text-sm font-bold uppercase tracking-widest text-sxmaroon">For all residents</p>
+        <h2 class="mt-3 font-serif text-3xl font-semibold text-sxnavy md:text-4xl">Important hostel rules</h2>
+        <p class="mt-3 leading-7 text-slate-600">
+            Residents are expected to follow the hostel rules and cooperate with
+            the hostel administration.
+        </p>
     </div>
-    <div class="facility-grid">
-        <article class="facility-card reveal">
-            <span class="facility-number">01</span><span class="facility-icon">⌂</span>
-            <h3>Room & allocation</h3><p>View room details, occupancy information and allocation updates.</p>
-        </article>
-        <article class="facility-card reveal reveal-delay">
-            <span class="facility-number">02</span><span class="facility-icon">◷</span>
-            <h3>Leave requests</h3><p>Submit leave applications and follow approval status online.</p>
-        </article>
-        <article class="facility-card reveal">
-            <span class="facility-number">03</span><span class="facility-icon">✉</span>
-            <h3>Complaints</h3><p>Report maintenance and service issues and track their progress.</p>
-        </article>
-        <article class="facility-card reveal reveal-delay">
-            <span class="facility-number">04</span><span class="facility-icon">▤</span>
-            <h3>Fees & notices</h3><p>Keep up with payment information and important hostel announcements.</p>
-        </article>
-    </div>
+
+    <ol class="mt-9 grid gap-4 md:grid-cols-2">
+        {% for rule in hostel_rules %}
+            <li class="rule-card flex gap-4 rounded-lg border border-slate-200 bg-white p-5 shadow-sm" data-reveal>
+                <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-rose-50 text-sm font-bold text-sxmaroon">
+                    {{ forloop.counter }}
+                </span>
+                <p class="leading-7 text-slate-700">{{ rule }}</p>
+            </li>
+        {% endfor %}
+    </ol>
+
+    <p class="mt-6 text-xs leading-6 text-slate-500">
+        This page shows selected rules for quick reference. Residents must read
+        and follow the complete rules issued by the hostel administration.
+    </p>
 </section>
 
-<section class="portal-cta-section">
-    <div class="portal-cta-inner reveal">
-        <div><span class="eyebrow eyebrow-light"><span class="eyebrow-line"></span> Resident access</span><h2>Your hostel,<br><em>at a glance.</em></h2></div>
-        <div><p>Sign in to view your personalised dashboard and access services based on your role.</p><a class="button button-white button-large" href="{% url 'login' %}">Open hostel portal <span>→</span></a></div>
-    </div>
+<section class="bg-sxnavy px-5 py-14 text-center text-white">
+    <h2 class="font-serif text-3xl font-semibold">Already a hostel resident?</h2>
+    <p class="mt-3 text-blue-100">Sign in to access your hostel dashboard.</p>
+    <a href="{% url 'login' %}"
+       class="mt-6 inline-flex rounded-md bg-sxmaroon px-6 py-3 font-semibold hover:bg-rose-800">
+        Login to portal
+    </a>
 </section>
 {% endblock %}
