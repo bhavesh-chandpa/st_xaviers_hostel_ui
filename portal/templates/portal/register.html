@@ -1,38 +1,52 @@
 {% extends "portal/base_public.html" %}
-{% block title %}Student registration | St. Xavier's Men's Hostel{% endblock %}
+{% block title %}Registration | St. Xavier's Men's Hostel{% endblock %}
+{% block page_css %}
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'portal/css/auth.css' %}">
+{% endblock %}
+
 {% block public_content %}
-<section class="auth-page auth-page-register">
-    <div class="auth-aside">
-        <span class="eyebrow eyebrow-light"><span class="eyebrow-line"></span> New resident</span>
-        <h1>Start your<br>hostel<br><em>journey.</em></h1>
-        <p>Create a student portal account to begin managing your hostel services online.</p>
-        <div class="auth-aside-footer"><span class="online-indicator"></span> Student registration</div>
-    </div>
-    <div class="auth-panel-wrap">
-        <div class="auth-panel auth-panel-wide">
-            <div class="auth-panel-heading">
-                <span class="brand-crest brand-crest-small"><span>SX</span></span>
-                <span class="eyebrow">ST. XAVIER'S MEN'S HOSTEL</span>
-                <h2>Create your account</h2>
-                <p>Use your details to register for portal access.</p>
-            </div>
-            <form method="post" class="validated-form" novalidate>
-                {% csrf_token %}
-                {% if form.non_field_errors %}<div class="form-alert form-alert-error">{{ form.non_field_errors }}</div>{% endif %}
-                {% for field in form %}
-                    <div class="form-field">
-                        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
-                        {{ field }}
-                        {% if field.help_text %}<div class="field-help">{{ field.help_text|safe }}</div>{% endif %}
-                        {% for error in field.errors %}<small class="field-error server-error">{{ error }}</small>{% endfor %}
-                        <small class="field-error"></small>
-                    </div>
-                {% endfor %}
-                <button class="button button-primary button-full button-large" type="submit">Create account <span>→</span></button>
-            </form>
-            <div class="auth-bottom"><span>Already registered?</span><a href="{% url 'login' %}">Sign in</a></div>
-            <p class="auth-helper">Registration creates a Student role. Staff roles are assigned by the Administrator.</p>
+<section class="auth-background px-5 py-12 md:py-16">
+    <div class="mx-auto max-w-xl rounded-2xl border border-slate-200 bg-white p-7 shadow-lg md:p-9">
+        <div class="text-center">
+            <span class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-sxnavy font-serif text-xl font-bold text-white">SX</span>
+            <p class="mt-5 text-xs font-bold uppercase tracking-widest text-sxmaroon">St. Xavier's Men's Hostel</p>
+            <h1 class="mt-2 text-2xl font-bold text-sxnavy">Student Registration</h1>
+            <p class="mt-2 text-sm text-slate-500">Create an account to access the hostel portal.</p>
         </div>
+
+        <form method="post" class="mt-7 space-y-4" data-validate novalidate>
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <div class="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            {% for field in form %}
+                <div>
+                    <label for="{{ field.id_for_label }}" class="form-label">{{ field.label }}</label>
+                    {{ field }}
+                    {% if field.help_text %}
+                        <p class="mt-1 text-xs leading-5 text-slate-500">{{ field.help_text }}</p>
+                    {% endif %}
+                    {% for error in field.errors %}
+                        <small class="field-error block">{{ error }}</small>
+                    {% endfor %}
+                </div>
+            {% endfor %}
+
+            <button type="submit"
+                    class="mt-2 w-full rounded-lg bg-sxmaroon px-5 py-3 font-semibold text-white transition hover:bg-rose-800">
+                Create account
+            </button>
+        </form>
+
+        <p class="mt-6 text-center text-sm text-slate-600">
+            Already registered?
+            <a href="{% url 'login' %}" class="font-semibold text-sxblue hover:underline">Sign in</a>
+        </p>
     </div>
 </section>
 {% endblock %}
