@@ -1,0 +1,45 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#203a70">
+    <title>{% block title %}St. Xavier's Men's Hostel{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        sxnavy: "#203a70",
+                        sxmaroon: "#b33d59",
+                        sxblue: "#2d86ea"
+                    }
+                }
+            }
+        };
+    </script>
+    <link rel="stylesheet" href="{% static 'portal/css/style.css' %}">
+    {% block extra_head %}{% endblock %}
+</head>
+<body class="{% block body_class %}{% endblock %}">
+    {% if messages %}
+        <div class="toast-stack" aria-live="polite" aria-atomic="true">
+            {% for message in messages %}
+                <div class="toast toast-{{ message.tags|default:'info' }}" data-toast>
+                    <span class="toast-dot"></span>
+                    <span>{{ message }}</span>
+                    <button type="button" class="toast-close" aria-label="Dismiss notification" data-toast-close>×</button>
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    {% block body %}{% endblock %}
+
+    <script src="{% static 'portal/js/app.js' %}" defer></script>
+    <script src="{% static 'portal/js/validation.js' %}" defer></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

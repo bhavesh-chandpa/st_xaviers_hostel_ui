@@ -1,0 +1,42 @@
+{% extends "portal/base_public.html" %}
+{% block title %}Portal login | St. Xavier's Men's Hostel{% endblock %}
+{% block public_content %}
+<section class="auth-page">
+    <div class="auth-aside">
+        <span class="eyebrow eyebrow-light"><span class="eyebrow-line"></span> Resident access</span>
+        <h1>Welcome<br>back to<br><em>your hostel.</em></h1>
+        <p>Sign in to access room information, leave requests, notices and hostel services.</p>
+        <div class="auth-aside-footer"><span class="online-indicator"></span> Secure, role-based access</div>
+    </div>
+    <div class="auth-panel-wrap">
+        <div class="auth-panel">
+            <div class="auth-panel-heading">
+                <span class="brand-crest brand-crest-small"><span>SX</span></span>
+                <span class="eyebrow">ST. XAVIER'S MEN'S HOSTEL</span>
+                <h2>Sign in to your account</h2>
+                <p>Enter your account credentials to continue.</p>
+            </div>
+            {% if login_error %}<div class="form-alert form-alert-error">{{ login_error }}</div>{% endif %}
+            <form method="post" class="validated-form" novalidate>
+                {% csrf_token %}
+                <div class="form-field">
+                    <label for="id_username">Username</label>
+                    <input id="id_username" name="username" type="text" autocomplete="username" placeholder="Enter your username" required>
+                    <small class="field-error"></small>
+                </div>
+                <div class="form-field">
+                    <label for="id_password">Password</label>
+                    <div class="password-field">
+                        <input id="id_password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required>
+                        <button type="button" class="password-toggle" aria-label="Show password" data-password-toggle>Show</button>
+                    </div>
+                    <small class="field-error"></small>
+                </div>
+                <button class="button button-primary button-full button-large" type="submit">Sign in <span>→</span></button>
+            </form>
+            <div class="auth-bottom"><span>New resident?</span><a href="{% url 'register' %}">Create an account</a></div>
+            <p class="auth-helper">Need access help? Contact the hostel office.</p>
+        </div>
+    </div>
+</section>
+{% endblock %}

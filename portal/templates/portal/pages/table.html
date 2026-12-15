@@ -1,0 +1,79 @@
+{% extends "portal/base_dashboard.html" %}
+{% block title %}{{ page.title }} | St. Xavier's Men's Hostel{% endblock %}
+{% block dashboard_content %}
+{% if page.stats %}
+<section class="stat-grid stat-grid-compact">
+    {% for stat in page.stats %}
+    <article class="stat-card">
+        <div class="stat-card-top"><span>{{ stat.label }}</span><span class="stat-icon stat-{{ stat.tone }}">{{ stat.icon|first|upper }}</span></div>
+        <strong class="stat-value">{{ stat.value }}</strong><span class="stat-note">{{ stat.note }}</span>
+    </article>
+    {% endfor %}
+</section>
+{% endif %}
+
+<section class="panel data-panel">
+    <div class="panel-heading data-panel-heading">
+        <div><span class="panel-kicker">{{ page.eyebrow|default:"RECORDS & INFORMATION" }}</span><h2>{{ page.title }}</h2><p>{{ page.subtitle }}</p></div>
+        <div class="table-toolbar">
+            {% if page.action_route %}
+                <a class="button button-primary" href="{% url page.action_route %}">{{ page.action_label }} <span>+</span></a>
+            {% elif page.demo_modal %}
+                <button class="button button-primary" type="button" data-modal-open="generic-modal">{{ page.action_label }} <span>+</span></button>
+            {% endif %}
+        </div>
+    </div>
+    <div class="table-controls">
+        <div class="table-filter-group">
+            {% for filter in page.filters %}
+                <button type="button" class="filter-chip {% if forloop.first %}is-selected{% endif %}" data-table-filter="{{ filter|lower }}">{{ filter }}</button>
+            {% endfor %}
+        </div>
+        <label class="table-search"><span>⌕</span><input type="search" placeholder="Search records..." aria-label="Search records" data-table-search></label>
+    </div>
+    <div class="table-scroll">
+        <table class="data-table">
+            <thead><tr>{% for column in page.columns %}<th scope="col">{{ column }}</th>{% endfor %}<th scope="col" class="table-action-heading">Action</th></tr></thead>
+            <tbody data-table-body>
+                {% for row in page.rows %}
+                <tr data-row data-status="{{ row.status|lower }}">
+                    {% for cell in row.cells %}
+                    <td>
+                        {% if forloop.last %}
+                            <span class="status-pill status-{{ cell.value|slugify }}">{{ cell.value }}</span>
+                        {% else %}
+                            {{ cell.value }}
+                        {% endif %}
+                    </td>
+                    {% endfor %}
+                    <td><button type="button" class="table-action" data-demo-toast>View details <span>↗</span></button></td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="8" class="empty-state">No records available.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <div class="table-footer">
+        <span>Showing <strong data-visible-count>{{ page.rows|length }}</strong> of {{ page.rows|length }} records</span>
+        <span class="table-footer-note">Sample interface data · connect to your database for live records</span>
+    </div>
+</section>
+
+{% if page.demo_modal %}
+<div class="modal-backdrop" data-modal="generic-modal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="generic-modal-title">
+        <button type="button" class="modal-close" aria-label="Close modal" data-modal-close>×</button>
+        <span class="panel-kicker">HOSTEL PORTAL</span>
+        <h2 id="generic-modal-title">{{ page.action_label }}</h2>
+        <p>This is a presentation-ready form layout. Connect the fields to the relevant Django form and model before storing live records.</p>
+        <form method="post" action="{% url 'demo_action' %}" class="validated-form">
+            {% csrf_token %}
+            <div class="form-field"><label for="demo-title">Title / name</label><input id="demo-title" name="title" type="text" required minlength="3" placeholder="Enter a name or title"><small class="field-error"></small></div>
+            <div class="form-field"><label for="demo-description">Description</label><textarea id="demo-description" name="description" rows="3" required minlength="8" placeholder="Add a short description"></textarea><small class="field-error"></small></div>
+            <div class="modal-actions"><button type="button" class="button button-secondary" data-modal-close>Cancel</button><button type="submit" class="button button-primary">Submit <span>→</span></button></div>
+        </form>
+    </div>
+</div>
+{% endif %}
+{% endblock %}

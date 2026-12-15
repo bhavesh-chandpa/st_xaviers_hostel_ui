@@ -1,0 +1,91 @@
+{% extends "portal/base_public.html" %}
+{% block title %}St. Xavier's Men's Hostel | Ahmedabad{% endblock %}
+{% block public_content %}
+<section class="hero-section">
+    <div class="hero-background-pattern"></div>
+    <div class="hero-inner">
+        <div class="hero-copy reveal">
+            <span class="eyebrow eyebrow-light"><span class="eyebrow-line"></span> A place to belong</span>
+            <h1>More than a room.<br><em>A community.</em></h1>
+            <p>Welcome to the St. Xavier's Men's Hostel portal — a connected space for residents, staff and hostel administration.</p>
+            <div class="hero-actions">
+                <a class="button button-maroon button-large" href="{% url 'login' %}">Enter resident portal <span>→</span></a>
+                <a class="button button-outline-light button-large" href="#about">Discover the hostel</a>
+            </div>
+            <div class="hero-note"><span class="online-indicator"></span> Resident services, notices and requests in one place</div>
+        </div>
+        <div class="hero-visual reveal reveal-delay">
+            <div class="hero-orbit orbit-one"></div>
+            <div class="hero-orbit orbit-two"></div>
+            <div class="hero-building">
+                <div class="building-roof"></div>
+                <div class="building-top">
+                    <span></span><span></span><span></span><span></span>
+                </div>
+                <div class="building-columns">
+                    <i></i><i></i><i></i><i></i>
+                </div>
+                <div class="building-base"></div>
+            </div>
+            <div class="hero-floating-card">
+                <span class="floating-icon">✦</span>
+                <span><strong>One connected campus</strong><small>Stay informed. Stay organised.</small></span>
+            </div>
+        </div>
+    </div>
+    <div class="hero-bottom-line"><span>01 / 04</span><span>ST. XAVIER'S MEN'S HOSTEL</span><span>AHMEDABAD · GUJARAT</span></div>
+</section>
+
+<section class="welcome-strip">
+    <div class="welcome-strip-label">HOSTEL PORTAL</div>
+    <p>Everything residents need, with the support hostel staff rely on.</p>
+    <a href="{% url 'login' %}">Sign in <span>↗</span></a>
+</section>
+
+<section class="section-block about-section" id="about">
+    <div class="section-heading reveal">
+        <span class="eyebrow"><span class="eyebrow-line"></span> About the residence</span>
+        <h2>A better hostel experience,<br><em>built around people.</em></h2>
+    </div>
+    <div class="about-grid">
+        <p class="about-lead reveal">A good hostel is more than accommodation. It is a shared environment where students learn independence, build friendships and feel supported.</p>
+        <div class="about-copy reveal reveal-delay">
+            <p>This portal brings everyday hostel services into one organised place. Residents can view room and fee information, apply for leave, submit complaints and stay informed about announcements.</p>
+            <p>Hostel staff can coordinate room allocation, review requests and maintain important resident information through role-based workspaces.</p>
+        </div>
+    </div>
+</section>
+
+<section class="facility-section" id="facilities">
+    <div class="section-heading section-heading-centered reveal">
+        <span class="eyebrow"><span class="eyebrow-line"></span> Resident services</span>
+        <h2>Everything in <em>one place.</em></h2>
+        <p>Simple digital services for students and hostel administration.</p>
+    </div>
+    <div class="facility-grid">
+        <article class="facility-card reveal">
+            <span class="facility-number">01</span><span class="facility-icon">⌂</span>
+            <h3>Room & allocation</h3><p>View room details, occupancy information and allocation updates.</p>
+        </article>
+        <article class="facility-card reveal reveal-delay">
+            <span class="facility-number">02</span><span class="facility-icon">◷</span>
+            <h3>Leave requests</h3><p>Submit leave applications and follow approval status online.</p>
+        </article>
+        <article class="facility-card reveal">
+            <span class="facility-number">03</span><span class="facility-icon">✉</span>
+            <h3>Complaints</h3><p>Report maintenance and service issues and track their progress.</p>
+        </article>
+        <article class="facility-card reveal reveal-delay">
+            <span class="facility-number">04</span><span class="facility-icon">▤</span>
+            <h3>Fees & notices</h3><p>Keep up with payment information and important hostel announcements.</p>
+        </article>
+    </div>
+</section>
+
+<section class="portal-cta-section">
+    <div class="portal-cta-inner reveal">
+        <div><span class="eyebrow eyebrow-light"><span class="eyebrow-line"></span> Resident access</span><h2>Your hostel,<br><em>at a glance.</em></h2></div>
+        <div><p>Sign in to view your personalised dashboard and access services based on your role.</p><a class="button button-white button-large" href="{% url 'login' %}">Open hostel portal <span>→</span></a></div>
+    </div>
+</section>
+{% endblock %}

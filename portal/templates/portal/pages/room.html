@@ -1,0 +1,16 @@
+{% extends "portal/base_dashboard.html" %}
+{% block title %}{{ page.title }} | St. Xavier's Men's Hostel{% endblock %}
+{% block dashboard_content %}
+<section class="room-hero panel">
+    <div class="room-hero-copy"><span class="panel-kicker">CURRENT ALLOCATION</span><h2>Room <em>B-204</em></h2><p>Your accommodation details and current room assignment.</p><span class="status-pill status-active">Allocation active</span></div>
+    <div class="room-illustration"><div class="room-window"></div><div class="room-bed"></div><div class="room-lamp"></div></div>
+</section>
+<section class="panel detail-panel">
+    <div class="panel-heading"><div><span class="panel-kicker">ROOM INFORMATION</span><h2>Allocation details</h2></div></div>
+    <div class="detail-grid">
+        {% for label, value in page.room_data %}
+        <div class="detail-item"><span>{{ label }}</span><strong>{{ value }}</strong></div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,66 @@
+{% extends "portal/base_dashboard.html" %}
+{% block title %}{{ page.title }} | St. Xavier's Men's Hostel{% endblock %}
+{% block dashboard_content %}
+<section class="stat-grid">
+    {% for stat in page.stats %}
+    <article class="stat-card">
+        <div class="stat-card-top">
+            <span>{{ stat.label }}</span>
+            <span class="stat-icon stat-{{ stat.tone }}">{{ stat.icon|first|upper }}</span>
+        </div>
+        <strong class="stat-value">{{ stat.value }}</strong>
+        <span class="stat-note">{{ stat.note }}</span>
+    </article>
+    {% endfor %}
+</section>
+
+<section class="dashboard-grid-main">
+    <div class="panel activity-panel">
+        <div class="panel-heading">
+            <div><span class="panel-kicker">LATEST UPDATES</span><h2>Recent activity</h2></div>
+            <span class="panel-heading-mark">•••</span>
+        </div>
+        <div class="activity-list">
+            {% for activity in page.activities %}
+            <article class="activity-item">
+                <span class="activity-rail activity-{{ activity.tone }}"></span>
+                <div class="activity-copy">
+                    <strong>{{ activity.title }}</strong>
+                    <p>{{ activity.detail }}</p>
+                </div>
+                <div class="activity-meta">
+                    <span class="status-pill status-{{ activity.status|slugify }}">{{ activity.status }}</span>
+                    <small>{{ activity.date }}</small>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+
+    <aside class="panel quick-panel">
+        <div class="panel-heading">
+            <div><span class="panel-kicker">SHORTCUTS</span><h2>Quick actions</h2></div>
+        </div>
+        <div class="quick-action-list">
+            {% for item in page.quick_links %}
+            <a class="quick-action" href="{% url item.url %}">
+                <span class="quick-action-icon">{{ item.icon|first|upper }}</span>
+                <strong>{{ item.label }}</strong>
+                <span class="quick-arrow">↗</span>
+            </a>
+            {% endfor %}
+        </div>
+        <div class="quick-help">
+            <span>HOSTEL OFFICE</span>
+            <strong>We're here to help.</strong>
+            <p>For urgent assistance, contact the hostel office during working hours.</p>
+        </div>
+    </aside>
+</section>
+
+<section class="notice-banner">
+    <div class="notice-banner-icon">i</div>
+    <div><strong>Stay up to date</strong><p>Check the hostel notices section regularly for important announcements and changes.</p></div>
+    {% if role_key == "student" %}<a href="{% url 'student_notices' %}">View notices ↗</a>{% elif role_key == "rector" %}<a href="{% url 'rector_notices' %}">Manage notices ↗</a>{% elif role_key == "assistant" %}<a href="{% url 'assistant_notices' %}">View notices ↗</a>{% else %}<a href="{% url 'admin_users' %}">Manage users ↗</a>{% endif %}
+</section>
+{% endblock %}

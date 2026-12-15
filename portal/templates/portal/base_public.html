@@ -1,0 +1,48 @@
+{% extends "portal/base.html" %}
+{% load static %}
+{% block body_class %}public-body{% endblock %}
+{% block body %}
+<header class="public-header">
+    <a class="brand-lockup" href="{% url 'home' %}" aria-label="St. Xavier's Men's Hostel home">
+        <span class="brand-crest"><span>SX</span></span>
+        <span class="brand-copy">
+            <strong>St. Xavier's</strong>
+            <small>MEN'S HOSTEL · AHMEDABAD</small>
+        </span>
+    </a>
+    <nav class="public-nav" aria-label="Main navigation">
+        <a href="{% url 'home' %}#about">About</a>
+        <a href="{% url 'home' %}#facilities">Facilities</a>
+        <a href="{% url 'home' %}#contact">Contact</a>
+        <a class="nav-login" href="{% url 'login' %}">Portal login <span>↗</span></a>
+    </nav>
+    <button class="mobile-menu-toggle" type="button" aria-label="Open navigation" data-public-menu>☰</button>
+</header>
+<main>{% block public_content %}{% endblock %}</main>
+<footer class="public-footer" id="contact">
+    <div class="footer-main">
+        <div>
+            <a class="brand-lockup footer-brand" href="{% url 'home' %}">
+                <span class="brand-crest"><span>SX</span></span>
+                <span class="brand-copy"><strong>St. Xavier's</strong><small>MEN'S HOSTEL · AHMEDABAD</small></span>
+            </a>
+            <p>A welcoming residential community built around learning, responsibility and belonging.</p>
+        </div>
+        <div>
+            <h3>Explore</h3>
+            <a href="{% url 'home' %}#about">About the hostel</a>
+            <a href="{% url 'home' %}#facilities">Facilities</a>
+            <a href="{% url 'login' %}">Resident portal</a>
+        </div>
+        <div>
+            <h3>Contact</h3>
+            <p>Navrangpura, Ahmedabad, Gujarat</p>
+            <p>Contact the Hostel Office for assistance.</p>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <span>© 2026 St. Xavier's Men's Hostel. All rights reserved.</span>
+        <span>Designed for a connected hostel community.</span>
+    </div>
+</footer>
+{% endblock %}

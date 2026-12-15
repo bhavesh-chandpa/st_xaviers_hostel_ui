@@ -1,0 +1,19 @@
+{% extends "portal/base_dashboard.html" %}
+{% block title %}{{ page.title }} | St. Xavier's Men's Hostel{% endblock %}
+{% block dashboard_content %}
+<section class="attendance-summary-grid">
+    <article class="panel attendance-summary-main"><span class="panel-kicker">MONTHLY ATTENDANCE</span><div class="attendance-score">{{ page.attendance_percent }}</div><p>Your attendance record for December 2026</p><div class="progress-track"><span style="width: {{ page.attendance_percent }}"></span></div><small>Attendance is calculated from recorded hostel roll calls.</small></article>
+    <article class="panel mini-metric"><span>Present days</span><strong>{{ page.present_days }}</strong><small>Recorded as present</small></article>
+    <article class="panel mini-metric"><span>Absent days</span><strong>{{ page.absent_days }}</strong><small>Recorded as absent</small></article>
+    <article class="panel mini-metric"><span>Total days</span><strong>{{ page.total_days }}</strong><small>Days recorded</small></article>
+</section>
+<section class="panel calendar-panel">
+    <div class="panel-heading"><div><span class="panel-kicker">MONTH VIEW</span><h2>December 2026</h2></div><div class="calendar-legend"><span><i class="legend-present"></i> Present</span><span><i class="legend-absent"></i> Absent</span><span><i class="legend-weekend"></i> Weekend</span></div></div>
+    <div class="attendance-calendar">
+        <div class="calendar-weekday">Mon</div><div class="calendar-weekday">Tue</div><div class="calendar-weekday">Wed</div><div class="calendar-weekday">Thu</div><div class="calendar-weekday">Fri</div><div class="calendar-weekday">Sat</div><div class="calendar-weekday">Sun</div>
+        {% for day, status in page.attendance_days %}
+            <div class="calendar-day day-{{ status|slugify }}"><span>{{ day }}</span><small>{{ status }}</small></div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
