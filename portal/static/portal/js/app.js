@@ -4,10 +4,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (menuButton && mobileMenu) {
         menuButton.addEventListener("click", () => {
-            mobileMenu.classList.toggle("hidden");
-
-            const isOpen = !mobileMenu.classList.contains("hidden");
+            const isOpen = mobileMenu.classList.toggle("is-open");
             menuButton.setAttribute("aria-expanded", String(isOpen));
+        });
+
+        mobileMenu.querySelectorAll("a").forEach((link) => {
+            link.addEventListener("click", () => {
+                mobileMenu.classList.remove("is-open");
+                menuButton.setAttribute("aria-expanded", "false");
+            });
         });
     }
 
@@ -40,6 +45,10 @@ document.addEventListener("DOMContentLoaded", () => {
             const showPassword = input.type === "password";
             input.type = showPassword ? "text" : "password";
             button.textContent = showPassword ? "Hide" : "Show";
+            button.setAttribute(
+                "aria-label",
+                showPassword ? "Hide password" : "Show password"
+            );
         });
     });
 });
