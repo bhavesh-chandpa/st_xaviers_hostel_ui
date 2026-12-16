@@ -26,7 +26,8 @@
 
         <div class="form-message mb-5 hidden" data-form-message role="status" aria-live="polite"></div>
 
-        <form class="registration-grid" data-validate data-demo-form novalidate>
+        <form method="post" class="registration-grid" data-validate data-demo-form novalidate>
+            {% csrf_token %}
             <div class="form-field">
                 <label class="form-label" for="full_name">Full name</label>
                 <input
@@ -115,20 +116,16 @@
 
             <div class="form-field">
                 <label class="form-label" for="year_of_study">Year of study</label>
-                <select
+                <input
                     class="form-input"
                     id="year_of_study"
                     name="year_of_study"
+                    type="number"
+                    min="1"
+                    step="1"
+                    placeholder="Enter your current year"
                     required
                 >
-                    <option value="">Select your current year</option>
-                    <option value="1">First year</option>
-                    <option value="2">Second year</option>
-                    <option value="3">Third year</option>
-                    <option value="4">Fourth year</option>
-                    <option value="5">Fifth year</option>
-                    <option value="6">Sixth year</option>
-                </select>
                 <small class="field-error"></small>
             </div>
 
