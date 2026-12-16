@@ -1,75 +1,58 @@
-# St. Xavier's Men's Hostel — Simple Django UI
+# St. Xavier's Men's Hostel — Design-only Django UI
 
-A small Django website template for the St. Xavier's College Men's Hostel SDP project.
+A small, presentation-ready Django frontend for the St. Xavier's College Men's Hostel SDP project.
 
 ## Pages included
 
-- Homepage
-- Student login
-- Student registration
-- Forgot password and reset password pages
-- One basic dashboard after login
-
-The project is intentionally kept small for a short frontend assignment. The dashboard is a design template; room allocation, attendance, complaints and payments are not connected to live hostel records.
+- Homepage with hostel introduction, fee structure and selected rules
+- Student registration form
+- Student login page
+- Forgot password page
+- Basic student dashboard preview
 
 ## Technology
 
-- Django templates and Python
+- Django templates and Python views
 - HTML
 - Tailwind CSS through its CDN
 - Separate CSS files for common, homepage, authentication and dashboard styles
-- Vanilla JavaScript for menu toggle, reveal animation, password visibility and basic form validation
+- Vanilla JavaScript for navigation, simple animations, password visibility and client-side validation
 
-Tailwind is loaded from its CDN to keep setup simple. An internet connection is required for Tailwind utility classes to load.
+Tailwind is loaded from its CDN. An internet connection is required for Tailwind utility classes to load.
+
+## Student registration fields
+
+The registration form follows the student-entered fields in the Student model from the main Hostel Management System:
+
+1. full_name
+2. email
+3. phone_number
+4. date_of_birth
+5. roll_number
+6. degree
+7. year_of_study
+8. guardian_contact
+9. home_address
+
+System-managed fields such as student_status, submitted_at, reviewed_by, reviewed_at, remarks and hostel_admission_date are not entered by students on the registration form.
+
+## Design-only behaviour
+
+This repository is for frontend presentation. The login, registration and forgot-password forms are validated in the browser only. JavaScript prevents the forms from being submitted.
+
+No student records, account credentials or password reset requests are created or stored. The dashboard contains static presentation content only.
 
 ## Run on Windows PowerShell
-
-Create and activate a virtual environment:
 
     py -m venv .venv
     Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
     .\.venv\Scripts\Activate.ps1
-
-Install dependencies and run Django:
-
     pip install -r requirements.txt
-    python manage.py migrate
     python manage.py runserver
 
-Open http://127.0.0.1:8000/ in your browser.
+Open http://127.0.0.1:8000/.
 
-## Registration and login
-
-- Students can create an account using the registration page.
-- Django validates registration data and checks for duplicate email addresses.
-- Login uses Django's authentication system.
-- Staff roles can be assigned through Django Admin or by the existing project administrator.
-- The dashboard is a simple shared layout for this UI demonstration.
-
-Create an administrator account with:
-
-    python manage.py createsuperuser
-
-Then open http://127.0.0.1:8000/admin/.
-
-## Forgot password
-
-The password reset pages use Django's built-in password reset views.
-
-For local testing, the project uses Django's console email backend. When a registered email is submitted, Django prints the reset email and link in the terminal running the server. Open that link in the browser to set a new password.
-
-## Fee information
-
-The homepage displays the values supplied for this project:
-
-- Hostel accommodation: ₹10,200 per semester
-- Mess: ₹2,820 per month
-
-Confirm any future changes with the Hostel Office before using these values outside the project demonstration.
-
-## Hostel rules shown on the homepage
-
-The homepage displays seven selected points based on the hostel rule sheets supplied for this project. It is a short summary, not a replacement for the complete hostel rules.
+No database migration is needed for the design-only pages. Existing Django migrations are left in the repository, but the pages in this UI preview do not write to them.
 
 ## CSS structure
 
@@ -80,10 +63,10 @@ The homepage displays seven selected points based on the hostel rule sheets supp
         dashboard.css
 
 - base.css is shared across the site.
-- home.css styles the public homepage.
-- auth.css is shared by login, registration and password reset pages.
-- dashboard.css styles the dashboard.
+- home.css styles the homepage.
+- auth.css is shared by login, registration and forgot-password pages.
+- dashboard.css styles the dashboard preview.
 
-## Important integration note
+## Integration note
 
-This repository is a standalone UI starter and uses SQLite for local preview. When integrating the templates into the existing Hostel Management System, retain your current MySQL settings, models, migrations and app structure. Copy only the required templates and static files, then connect the forms and dashboard to your existing Django views and models.
+When integrating the templates into the main Hostel Management System, keep the actual MySQL configuration, models and migrations in that project. The registration field names match the Student model fields, but this design-only version does not submit or save the form.
