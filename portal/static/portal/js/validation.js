@@ -34,8 +34,12 @@ document.addEventListener("DOMContentLoaded", () => {
             if (digitCount < 10 || digitCount > 15) {
                 message = "Enter a valid contact number.";
             }
-        } else if (value && field.name === "year_of_study") {
-            if (Number(value) < 1) {
+        } else if (value && field.type === "number") {
+            const number = Number(value);
+
+            if (!Number.isInteger(number)) {
+                message = "Enter a whole number.";
+            } else if (number < Number(field.min || 1)) {
                 message = "Year of study must be at least 1.";
             }
         }
