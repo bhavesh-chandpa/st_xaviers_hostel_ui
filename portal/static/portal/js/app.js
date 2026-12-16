@@ -35,8 +35,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     document.querySelectorAll("[data-password-toggle]").forEach((button) => {
         button.addEventListener("click", () => {
-            const inputId = button.dataset.target;
-            const input = document.getElementById(inputId);
+            const input = document.getElementById(button.dataset.target);
 
             if (!input) {
                 return;
@@ -45,10 +44,6 @@ document.addEventListener("DOMContentLoaded", () => {
             const showPassword = input.type === "password";
             input.type = showPassword ? "text" : "password";
             button.textContent = showPassword ? "Hide" : "Show";
-            button.setAttribute(
-                "aria-label",
-                showPassword ? "Hide password" : "Show password"
-            );
         });
     });
 });
