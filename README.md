@@ -36,6 +36,8 @@ The registration form follows the student-entered fields in the Student model fr
 
 System-managed fields such as student_status, submitted_at, reviewed_by, reviewed_at, remarks and hostel_admission_date are not entered by students on the registration form.
 
+The Student model does not contain username or password fields. Login credentials belong to the separate login account table and are not collected on this registration form.
+
 ## Design-only behaviour
 
 This repository is for frontend presentation. The login, registration and forgot-password forms are validated in the browser only. JavaScript prevents the forms from being submitted.
